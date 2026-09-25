@@ -58,11 +58,11 @@
 
 3. Start the database subscriber in a second terminal:
    ```bash
-   python NEW_BASE.py
+   python database.py
    ```
    This connects to the broker, subscribes to `esp32/sensorReadings`, and writes incoming readings into `sensor_data.db` (SQLite), creating one table per `device_id` and adding columns automatically as new sensor appear.
 
-4. Verify with both scripts running and the ESP32 boards powered on, you should see `[MQTT MESSAGE]` lines from `broker.py` and `Received from ESP32_left/right` lines from `NEW_BASE.py` every 5 seconds. Query the database to confirm rows are landing:
+4. Verify with both scripts running and the ESP32 boards powered on, you should see `[MQTT MESSAGE]` lines from `broker.py` and `Received from ESP32_left/right` lines from `database.py` every 5 seconds. Query the database to confirm rows are landing:
    ```bash
    sqlite3 sensor_data.db "SELECT * FROM device_ESP32_left ORDER BY id DESC LIMIT 5;"
    ```
