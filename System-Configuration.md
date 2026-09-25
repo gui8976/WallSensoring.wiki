@@ -3,7 +3,7 @@
 This page covers everything that happens **after** both ESP32 boards are flashed (see `INSTALL` section of the WIKI): physically wiring the sensors, setting up the Raspberry Pi 5 as the hub, and setting up Grafana to visualize the data.
  
 Data flow:
-`ESP32 (left)` + `ESP32 (right)` → Wi-Fi → `MQTT broker (Pi 5)` → `NEW_BASE.py` → `sensor_data.db` (SQLite) → `Grafana`
+`ESP32 (left)` + `ESP32 (right)` → Wi-Fi → `MQTT broker (Pi 5)` → `database.py` → `sensor_data.db` (SQLite) → `Grafana`
 ---
  
 ## 1. Physical Assembly: Breadboard Wiring
@@ -114,7 +114,7 @@ The Pi 5 is the hub: both ESP32 boards talk to it over Wi-Fi (MQTT), it stores e
    - **Quick/manual :**
 ```bash
      python broker.py       # terminal 1
-     python NEW_BASE.py     # terminal 2
+     python database.py     # terminal 2
 ```
    - **Persistent:** create a `systemd` service for each so they survive reboots and crashes, e.g. `/etc/systemd/system/mqtt-broker.service` and `/etc/systemd/system/sensor-db.service`, each running `python3 /path/to/script.py` with `Restart=always`, then:
 ```bash
@@ -158,4 +158,4 @@ Grafana runs on the Pi 5 alongside the broker and reads straight from `sensor_da
    - Set **Path** to the absolute path of `sensor_data.db` on the Pi (e.g. `/home/pi/mqtt-framework/sensor_data.db`). The `device_ESP32_left` and `device_ESP32_right` tables already exist in this file Grafana just needs to be told where to find them.
    - Click **Save & test**.
 5. **Open the existing dashboard** and confirm each panel is pulling from the data source you just added since the panels (moisture, DHT temperature/humidity, thermistor, tilt, light) were already created, you shouldn't need to write any new queries, just re-point them at this data source if a panel shows "no data" or a broken data-source reference.
-6. **Check the dashboard's auto-refresh** (top-right corner, e.g. every 10s–30s) so new readings show up live as `NEW_BASE.py` writes them.
+6. **Check the dashboard's auto-refresh** (top-right corner, e.g. every 10s–30s) so new readings show up live as `database.py` writes them.
