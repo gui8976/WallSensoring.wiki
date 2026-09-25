@@ -1,6 +1,4 @@
-# Install
-
-## Requirements
+# Requirements
 
 **Hardware**
 - 2× ESP32 boards (Arduino Nano ESP32, per the pin labels used in the sketches) — one wired to the "left" sensor set, one to the "right"
