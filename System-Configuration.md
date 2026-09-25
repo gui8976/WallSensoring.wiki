@@ -2,7 +2,7 @@
  
 This page covers everything that happens **after** both ESP32 boards are flashed (see `INSTALL` section of the WIKI): physically wiring the sensors, setting up the Raspberry Pi 5 as the hub, and setting up Grafana to visualize the data.
  
-**Data flow:**
+Data flow:
 `ESP32 (left)` + `ESP32 (right)` → Wi-Fi → `MQTT broker (Pi 5)` → `NEW_BASE.py` → `sensor_data.db` (SQLite) → `Grafana`
 ---
  
