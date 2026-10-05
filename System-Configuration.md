@@ -47,8 +47,8 @@ Each ESP32 gets its own breadboard. Go slowly, double-check every wire before po
 | KY-013 (thermistor) | OUT | A1 |
  
 **Diagram:**
- 
-![Right ESP32 breadboard wiring] !!!!!!!!!!!TODO!!!!!!!!!!
+
+<img width="800" alt="esp32_right_breadboard drawio" src="https://github.com/user-attachments/assets/9931bc77-2c5e-4995-a9e3-7c14aa2af9b3" />
  
 ---
  
@@ -89,8 +89,8 @@ Each ESP32 gets its own breadboard. Go slowly, double-check every wire before po
 | SEN0114 (moisture) | AOUT | A1 |
  
 **Diagram:**
- 
-![Left ESP32 breadboard wiring] !!!!!!!!!!!TODO!!!!!!!!!!
+
+<img width="800" alt="esp32_left_breadboard drawio" src="https://github.com/user-attachments/assets/4e7969cf-217f-4898-a4f8-f3fdd924b24d" />
  
 > **Sanity check for both boards:** power up over USB, open the Arduino IDE Serial Monitor at 9600 baud, and confirm you see `[Wi-Fi] Connected successfully!` followed by `[MQTT] Successfully connected to broker!`. If it hangs on Wi-Fi, re-check `WIFI_SSID`/`WIFI_PASSWORD`. If Wi-Fi connects but MQTT doesn't, re-check `MQTT_SERVER` (must be the Pi's IP) and that `broker.py` is running.
  
